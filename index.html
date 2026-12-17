@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Моя фотография</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+
+    img {
+      display: none;
+      max-width: 100%;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    #error {
+      display: none;
+      color: white;
+      text-align: center;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <img id="photo" alt="Фотография">
+  <div id="error">Фотография не найдена.</div>
+
+  <script>
+    const photos = {
+      "01": "photo-01.jpg",
+      "02": "photo-02.png",
+      "03": "photo-03.jpg",
+      "04": "photo-04.png",
+      "05": "photo-05.jpg",
+      "06": "photo-06.jpg",
+      "07": "photo-07.jpg",
+      "08": "photo-08.jpg",
+      "09": "photo-09.jpg",
+      "10": "photo-10.jpg",
+      "11": "photo-11.jpg",
+      "12": "photo-12.jpg",
+      "13": "photo-13.jpg"
+    };
+
+    const id = new URLSearchParams(location.search).get("id");
+    const filename = photos[id];
+    const photo = document.getElementById("photo");
+    const error = document.getElementById("error");
+
+    if (filename) {
+      photo.src = "photos/" + filename;
+      photo.onload = () => photo.style.display = "block";
+      photo.onerror = () => error.style.display = "block";
+    } else {
+      error.style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
